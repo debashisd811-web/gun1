@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💖</title>
+
+<style>
+/* ---------- GLOBAL ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffe6eb, #fff);
+  color: #5a2a3c;
+  overflow-x: hidden;
+}
+
+/* ---------- INTRO SCREEN ---------- */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ffd1dc, #fff0f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#openBtn {
+  background: #fff;
+  border-radius: 50%;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+
+#openBtn:hover {
+  transform: scale(1.1);
+}
+
+/* ---------- MAIN CONTENT ---------- */
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.05rem;
+}
+
+/* ---------- HEARTS ---------- */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+}
+
+/* ---------- CONFETTI ---------- */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  background: pink;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* ---------- GALLERY ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ---------- TYPEWRITER ---------- */
+#typewriter {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  min-height: 60px;
+}
+
+/* ---------- SURPRISE BUTTON ---------- */
+#surpriseBtn {
+  margin-top: 30px;
+  padding: 15px 30px;
+  background: #ff8fab;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ---------- POPUP ---------- */
+#popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#popupContent {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 300px;
+  text-align: center;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div id="openBtn">🎁 Open</div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN -->
+<section>
+  <h1>Happy Birthday My Love 💕</h1>
+  <div id="typewriter"></div>
+</section>
+
+<section>
+  <h1>processor in my life 📸</h1>
+  <div class="gallery">
+    <img src="photo1.jpeg">
+    <img src="photo2.jpeg">
+    <img src="photo3.jpeg">
+    <img src="photo4.jpeg">
+  </div>
+</section>
+
+<section>
+  <button id="surpriseBtn">Click for a Surprise 💝</button>
+</section>
+
+<!-- POPUP -->
+<div id="popup">
+  <div id="popupContent">
+    <h2>💖 Surprise! 💖</h2>
+    <p>You are the most beautiful chapter of my life. I love you forever ❤️</p>
+    <br>
+    <button onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+/* ---------- INTRO CLICK ---------- */
+document.getElementById("openBtn").onclick = () => {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("music").play();
+  startHearts();
+  startConfetti();
+  typeWriter();
+};
+
+/* ---------- HEARTS ---------- */
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 400);
+}
+
+/* ---------- CONFETTI ---------- */
+function startConfetti() {
+  setInterval(() => {
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.background = ["#ff8fab","#ffd1dc","#fff"][Math.floor(Math.random()*3)];
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 4000);
+  }, 200);
+}
+
+/* ---------- TYPEWRITER ---------- */
+const text = "Every moment with you feels like magic. Thank you for being my happiness. Happy Birthday, my love 💕";
+let index = 0;
+
+function typeWriter() {
+  if (index < text.length) {
+    document.getElementById("typewriter").innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeWriter, 60);
+  }
+}
+
+/* ---------- POPUP ---------- */
+document.getElementById("surpriseBtn").onclick = () => {
+  document.getElementById("popup").style.display = "flex";
+};
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
